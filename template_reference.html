@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสารสนเทศคณะสงฆ์ ภาค 14-15 (ธรรมยุต)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;family=Noto+Serif+Thai:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-serif-thai {
+      font-family: 'Noto Serif Thai', serif;
+    }
+    .font-sarabun {
+      font-family: 'Sarabun', sans-serif;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-item .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      z-index: 50;
+    }
+    .nav-item:hover .dropdown {
+      display: block;
+    }
+    .lotus-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c-2 8-8 14-16 16 8 2 14 8 16 16 2-8 8-14 16-16-8-2-14-8-16-16z' fill='%237C3AED' fill-opacity='0.04'/%3E%3C/svg%3E");
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 50%, #7C3AED 100%);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+      border: 2px solid #E9D5FF;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.15);
+      border-color: #C4B5FD;
+    }
+    .mobile-menu {
+      display: none;
+    }
+    .mobile-menu.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    .section-content {
+      display: none;
+    }
+    .section-content.active {
+      display: block;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-sarabun">
+  <div id="app-wrapper" class="h-full w-full flex flex-col overflow-auto"><!-- Header -->
+   <header id="header" class="w-full shadow-lg sticky top-0 z-40"><!-- Top Bar -->
+    <div class="gold-gradient py-2">
+     <div class="max-w-7xl mx-auto px-4 flex items-center justify-center">
+      <div class="flex items-center gap-3"><!-- Dharma Wheel SVG -->
+       <svg class="w-10 h-10 text-white" viewbox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3" /> <circle cx="50" cy="50" r="12" fill="currentColor" /> <path d="M50 5 L50 38 M50 62 L50 95" stroke="currentColor" stroke-width="3" /> <path d="M5 50 L38 50 M62 50 L95 50" stroke="currentColor" stroke-width="3" /> <path d="M18 18 L40 40 M60 60 L82 82" stroke="currentColor" stroke-width="3" /> <path d="M82 18 L60 40 M40 60 L18 82" stroke="currentColor" stroke-width="3" />
+       </svg>
+       <div class="text-center">
+        <h1 id="site-title" class="font-serif-thai text-xl md:text-2xl font-bold text-white">ระบบสารสนเทศคณะสงฆ์</h1>
+        <p id="site-subtitle" class="text-sm text-white opacity-90">ภาค 14-15 (ธรรมยุต)</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Navigation -->
+    <nav id="main-nav" class="py-3">
+     <div class="max-w-7xl mx-auto px-4"><!-- Desktop Menu -->
+      <ul class="hidden md:flex items-center justify-center gap-1">
+       <li><button onclick="showSection('home')" class="nav-link px-5 py-2.5 rounded-lg font-medium transition-all duration-200 hover:opacity-80"> หน้าแรก </button></li>
+       <li class="nav-item"><button class="nav-link px-5 py-2.5 rounded-lg font-medium transition-all duration-200 hover:opacity-80 flex items-center gap-1"> ทำเนียบเจ้าคณะปกครอง 
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="dropdown rounded-xl shadow-xl border overflow-hidden"><button onclick="showSection('advisor')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">เจ้าคณะปกครองระดับที่ปรึกษา</button> <button onclick="showSection('region')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">เจ้าคณะปกครองระดับภาค</button> <button onclick="showSection('province')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">เจ้าคณะปกครองระดับจังหวัด</button> <button onclick="showSection('district')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">เจ้าคณะปกครองระดับอำเภอ</button> <button onclick="showSection('subdistrict')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">เจ้าคณะป  ครองระดับตำบล</button>
+        </div></li>
+       <li class="nav-item"><button class="nav-link px-5 py-2.5 rounded-lg font-medium transition-all duration-200 hover:opacity-80 flex items-center gap-1"> ทำเนียบวัดในปกครอง 
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="dropdown rounded-xl shadow-xl border overflow-hidden"><button onclick="showSection('royal')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">พระอารามหลวง</button> <button onclick="showSection('public')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">วัดราษฎร์</button> <button onclick="showSection('monastery')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">สำนักสงฆ์</button> <button onclick="showSection('residence')" class="dropdown-item w-full text-left px-5 py-3 transition-colors">ที่พักสงฆ์</button>
+        </div></li>
+      </ul><!-- Mobile Menu Button -->
+      <div class="md:hidden flex justify-center"><button onclick="toggleMobileMenu()" class="p-2 rounded-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="mobile-menu md:hidden px-4 pb-4">
+      <div class="rounded-xl shadow-lg overflow-hidden mt-3"><button onclick="showSection('home'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-5 py-3 font-medium border-b">หน้าแรก</button>
+       <div class="border-b">
+        <p class="px-5 py-2 text-sm font-semibold">ทำเนียบเจ้าคณะปกครอง</p><button onclick="showSection('advisor'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">ระดับที่ปรึกษา</button> <button onclick="showSection('region'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">ระดับภาค</button> <button onclick="showSection('province'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">ระดับจังหว     ด</button> <button onclick="showSection('district'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">ระดับอำเภอ</button> <button onclick="showSection('subdistrict'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">ระดับตำบล</button>
+       </div>
+       <div>
+        <p class="px-5 py-2 text-sm font-semibold">ทำเนียบวัดในปกครอง</p><button onclick="showSection('royal'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">พระอารามหลวง</button> <button onclick="showSection('public'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">วัดราษฎร์</button> <button onclick="showSection('monastery'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">สำนักสงฆ์</button> <button onclick="showSection('residence'); toggleMobileMenu()" class="mobile-menu-item w-full text-left px-8 py-2.5 text-sm">ที่พักสงฆ์</button>
+       </div>
+      </div>
+     </div>
+    </nav>
+   </header><!-- Main Content -->
+   <main class="flex-1 w-full lotus-pattern">
+    <div class="max-w-7xl mx-auto px-4 py-8"><!-- Home Section -->
+     <section id="section-home" class="section-content active"><!-- Hero -->
+      <div id="hero-section" class="p-8 md:p-12 mb-8 text-center animate-fade-in" style="margin-left: -1rem; margin-right: -1rem; width: calc(100% + 2rem);">
+       <div class="max-w-3xl mx-auto"><!-- Temple SVG -->
+        <svg class="w-24 h-24 mx-auto mb-6 text-purple-100" viewbox="0 0 100 100" fill="currentColor"><path d="M50 5 L65 25 L85 25 L85 45 L95 45 L50 85 L5 45 L15 45 L15 25 L35 25 Z" /> <rect x="40" y="55" width="20" height="30" fill="currentColor" /> <circle cx="50" cy="35" r="8" fill="currentColor" opacity="0.5" />
+        </svg>
+        <h2 id="hero-title" class="font-serif-thai text-3xl md:text-4xl font-bold text-white mb-4">ยินดีต้อนรับ</h2>
+        <p id="hero-subtitle" class="text-lg text-purple-100 mb-8">ระบบสารสนเทศเพื่อการบริหารกิจการคณะสงฆ์ธรรมยุต ภาค 14-15</p>
+        <div class="flex flex-wrap justify-center gap-4"><button onclick="showSection('advisor')" class="hero-btn px-6 py-3 rounded-xl font-medium shadow-lg transition-all hover:shadow-xl"> ทำเนียบเจ้าคณะปกครอง </button> <button onclick="showSection('royal')" class="hero-btn-outline px-6 py-3 rounded-xl font-medium border-2 transition-all"> ทำเนียบวัดในป  ครอง </button>
+        </div>
+       </div>
+      </div><!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+       <div id="stat-card-1" class="stat-card rounded-xl p-6 text-center card-hover">
+        <div class="text-3xl md:text-4xl font-bold mb-2">
+         2
+        </div>
+        <div class="text-sm opacity-80">
+         ภาค
+        </div>
+       </div>
+       <div id="stat-card-2" class="stat-card rounded-xl p-6 text-center card-hover">
+        <div class="text-3xl md:text-4xl font-bold mb-2">
+         14
+        </div>
+        <div class="text-sm opacity-80">
+         จังหวัด
+        </div>
+       </div>
+       <div id="stat-card-3" class="stat-card rounded-xl p-6 text-center card-hover">
+        <div class="text-3xl md:text-4xl font-bold mb-2">
+         120+
+        </div>
+        <div class="text-sm opacity-80">
+         อำเภอ
+        </div>
+       </div>
+       <div id="stat-card-4" class="stat-card rounded-xl p-6 text-center card-hover">
+        <div class="text-3xl md:text-4xl font-bold mb-2">
+         500+
+        </div>
+        <div class="text-sm opacity-80">
+         วัด
+        </div>
+       </div>
+      </div><!-- Quick Links -->
+      <div class="grid md:grid-cols-2 gap-6">
+       <div id="quick-link-1" class="quick-card rounded-xl p-6 card-hover">
+        <div class="flex items-start gap-4">
+         <div class="quick-icon p-3 rounded-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+         </div>
+         <div>
+          <h3 class="font-serif-thai text-xl font-semibold mb-2">ทำเนียบเจ้าคณะปกครอง</h3>
+          <p class="text-sm opacity-70 mb-3">รวบรวมข้อมูลเจ้า   ณะปกครองทุกระดับ ตั้ง  ต่ที่ปรึกษาจนถึงระดับตำบล</p><button onclick="showSection('advisor')" class="text-sm font-medium hover:underline">ดูรายละเอียด →</button>
+         </div>
+        </div>
+       </div>
+       <div id="quick-link-2" class="quick-card rounded-xl p-6 card-hover">
+        <div class="flex items-start gap-4">
+         <div class="quick-icon p-3 rounded-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+         </div>
+         <div>
+          <h3 class="font-serif-thai text-xl font-semibold mb-2">ทำเนียบว   ดในปกครอง</h3>
+          <p class="text-sm opacity-70 mb-3">รวบรวมข้อมูลวัดทุก  ระเภท ท  ้งพระอารามหลวง วัดราษฎร์ สำนักสงฆ์ และที่พักสงฆ์</p><button onclick="showSection('royal')" class="text-sm font-medium hover:underline">ดูรายละเอียด →</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Advisor Section -->
+     <section id="section-advisor" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">เจ้าคณะปกครองระดับที่ปรึกษา</h2>
+       <p class="opacity-70 mt-1">รายนามที่ปรึกษาเจ้าคณะ ภาค 14-15 (ธรรมยุต)</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+       <div class="person-card rounded-xl p-6 card-hover">
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+         🙏
+        </div>
+        <h3 class="font-serif-thai text-lg font-semibold text-center">พระราชวิสุทธิมุนี</h3>
+        <p class="text-sm text-center opacity-70 mt-1">ที่ปรึกษาเจ้าคณะภาค 14</p>
+        <p class="text-xs text-center opacity-50 mt-2">วัดป่าศรีถาวรนิมิต จ.ขอนแก่น</p>
+       </div>
+       <div class="person-card rounded-xl p-6 card-hover">
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+         🙏
+        </div>
+        <h3 class="font-serif-thai text-lg font-semibold text-center">พระเทพวิสุทธิคุณ</h3>
+        <p class="text-sm text-center opacity-70 mt-1">ที่ปรึกษาเจ้าคณะภาค 15</p>
+        <p class="text-xs text-center opacity-50 mt-2">วัดศรีจันทร์ จ.ขอนแก่น</p>
+       </div>
+      </div>
+     </section><!-- Region Section -->
+     <section id="section-region" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">เจ้าคณะปกครองระดับภาค</h2>
+       <p class="opacity-70 mt-1">เจ้าคณะภา    14 และ ภาค 15 (ธรรมยุต)</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="person-card rounded-xl p-6 card-hover">
+        <div class="gold-gradient text-white px-3 py-1 rounded-full text-xs font-semibold inline-block mb-4">
+         ภาค 14
+        </div>
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+         🙏
+        </div>
+        <h3 class="font-serif-thai text-lg font-semibold text-center">พระธรรมวิสุทธาจารย์</h3>
+        <p class="text-sm text-center opacity-70 mt-1">เจ้าคณะภาค 14 (ธรรมยุต)</p>
+        <p class="text-xs text-center opacity-50 mt-2">ครอบคลุม: ขอนแก่น, มหาสารคาม, กาฬสินธุ์, ร้อยเอ็ด</p>
+       </div>
+       <div class="person-card rounded-xl p-6 card-hover">
+        <div class="gold-gradient text-white px-3 py-1 rounded-full text-xs font-semibold inline-block mb-4">
+         ภาค 15
+        </div>
+        <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+         🙏
+        </div>
+        <h3 class="font-serif-thai text-lg font-semibold text-center">พระเทพดิลก</h3>
+        <p class="text-sm text-center opacity-70 mt-1">เจ้าคณะภาค 15 (ธรรมยุต)</p>
+        <p class="text-xs text-center opacity-50 mt-2">ครอบคลุม: อุดรธานี, หนอง  าย, เลย, สก  นคร, นครพนม, บึงกาฬ</p>
+       </div>
+      </div>
+     </section><!-- Province Section -->
+     <section id="section-province" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">  จ้าคณะปกครองระดับจังหวัด</h2>
+       <p class="opacity-70 mt-1">เจ้าคณะจังหวัดในเ  ตปกครอง ภาค 14-15</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+       <div class="province-card rounded-xl p-5 card-hover">
+        <div class="flex items-center gap-3"><span class="text-2xl">🏛️</span>
+         <div>
+          <h3 class="font-semibold">จังหวัดขอนแก่น</h3>
+          <p class="text-sm opacity-70">เจ้าคณ  จังหวัดขอนแก่น (ธ)</p>
+         </div>
+        </div>
+       </div>
+       <div class="province-card rounded-xl p-5 card-hover">
+        <div class="flex items-center gap-3"><span class="text-2xl">🏛️</span>
+         <div>
+          <h3 class="font-semibold">จังหวัดมหาสารคาม</h3>
+          <p class="text-sm opacity-70">เจ้าคณะจังหวัดมห   สารคาม (ธ)</p>
+         </div>
+        </div>
+       </div>
+       <div class="province-card rounded-xl p-5 card-hover">
+        <div class="flex items-center gap-3"><span class="text-2xl">🏛️</span>
+         <div>
+          <h3 class="font-semibold">จังหวัดกาฬสินธุ์</h3>
+          <p class="text-sm opacity-70">เจ้าคณะจังหวั   กาฬสินธุ์ (ธ)</p>
+         </div>
+        </div>
+       </div>
+       <div class="province-card rounded-xl p-5 card-hover">
+        <div class="flex items-center gap-3"><span class="text-2xl">🏛️</span>
+         <div>
+          <h3 class="font-semibold">จังหวัดร้อยเอ็ด</h3>
+          <p class="text-sm opacity-70">เจ้าคณะจังหวัดร้อยเอ็ด (ธ)</p>
+         </div>
+        </div>
+       </div>
+       <div class="province-card rounded-xl p-5 card-hover">
+        <div class="flex items-center gap-3"><span class="text-2xl">🏛️</span>
+         <div>
+          <h3 class="font-semibold">จังหวัดอุดรธานี</h3>
+          <p class="text-sm opacity-70">เจ้าคณะจั  หวัดอุดรธานี (   )</p>
+         </div>
+        </div>
+       </div>
+       <div class="province-card rounded-xl p-5 card-hover">
+        <div class="flex items-center gap-3"><span class="text-2xl">🏛️</span>
+         <div>
+          <h3 class="font-semibold">จังหวัดหนองคาย</h3>
+          <p class="text-sm opacity-70">เจ้าคณะจังหวัดหนองคาย (ธ)</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- District Section -->
+     <section id="section-district" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">เจ้าคณะปกครองระดับอำเภอ</h2>
+       <p class="opacity-70 mt-1">เจ้าคณะอำ  ภอในเขตปกครอง ภ  ค 14-15</p>
+      </div>
+      <div class="info-box rounded-xl p-6 text-center">
+       <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+       </svg>
+       <h3 class="font-serif-thai text-xl font-semibold mb-2">กำลังรวบรวมข้อมูล</h3>
+       <p class="opacity-70">ข้อมูลเจ   าคณะอำเภออยู่ระหว่างการจัดเก็บเข้าระบบ</p>
+      </div>
+     </section><!-- Subdistrict Section -->
+     <section id="section-subdistrict" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">เจ้าคณะปกครองระดับตำบล</h2>
+       <p class="opacity-70 mt-1">เจ้าคณะตำบลในเขตปกครอง ภาค 14-15</p>
+      </div>
+      <div class="info-box rounded-xl p-6 text-center">
+       <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+       </svg>
+       <h3 class="font-serif-thai text-xl font-semibold mb-2">กำลังรวบรวมข้อมูล</h3>
+       <p class="opacity-70">ข้อมูลเจ้าคณะตำบลอยู่ระหว่างการจัดเก็บเข้า   ะบบ</p>
+      </div>
+     </section><!-- Royal Temple Section -->
+     <section id="section-royal" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">พระอารามหลวง</h2>
+       <p class="opacity-70 mt-1">วัดที่พระมหากษัตริย์หรือพระบรมวงศานุวงศ   ทรงสร้าง หรือทรงรับเข้าเป็นพระอารามหลวง</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="temple-card rounded-xl overflow-hidden card-hover">
+        <div class="temple-header h-32 flex items-center justify-center"><span class="text-6xl">🛕</span>
+        </div>
+        <div class="p-5"><span class="temple-badge px-2 py-1 rounded text-xs font-medium">ชั้นตรี</span>
+         <h3 class="font-serif-thai text-lg font-semibold mt-3">วัดศรีจันทร์</h3>
+         <p class="text-sm opacity-70 mt-1">พระอารามหลวงชั้นตรี ชนิดสามัญ</p>
+         <p class="text-xs opacity-50 mt-2">📍 อ.เมือง จ.ขอนแก่น</p>
+        </div>
+       </div>
+       <div class="temple-card rounded-xl overflow-hidden card-hover">
+        <div class="temple-header h-32 flex items-center justify-center"><span class="text-6xl">🛕</span>
+        </div>
+        <div class="p-5"><span class="temple-badge px-2 py-1 rounded text-xs font-medium">ชั้นตรี</span>
+         <h3 class="font-serif-thai text-lg font-semibold mt-3">วัดโพธิสมภรณ์</h3>
+         <p class="text-sm opacity-70 mt-1">พระอารามหลวงชั้   ตรี ชนิดสามัญ</p>
+         <p class="text-xs opacity-50 mt-2">📍 อ.เมือง จ.อุดร  านี</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Public Temple Section -->
+     <section id="section-public" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">วัดราษฎร์</h2>
+       <p class="opacity-70 mt-1">วัดที่ราษฎรสร้างหรือปฏิสังขรณ์ และได้รับพระราชทานวิสุงคามสีมา</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+       <div class="temple-list-card rounded-xl p-4 card-hover">
+        <div class="flex items-center gap-3"><span class="text-xl">🏯</span>
+         <div>
+          <h3 class="font-medium">วัดป่าแสงอรุณ</h3>
+          <p class="text-xs opacity-70">อ.เมือง จ.ขอนแก่น</p>
+         </div>
+        </div>
+       </div>
+       <div class="temple-list-card rounded-xl p-4 card-hover">
+        <div class="flex items-center gap-3"><span class="text-xl">🏯</span>
+         <div>
+          <h3 class="font-medium">วัดป่าบ้านตาด</h3>
+          <p class="text-xs opacity-70">อ.เมือง จ.อุดรธานี</p>
+         </div>
+        </div>
+       </div>
+       <div class="temple-list-card rounded-xl p-4 card-hover">
+        <div class="flex items-center gap-3"><span class="text-xl">🏯</span>
+         <div>
+          <h3 class="font-medium">วัดป่าภูก้อน</h3>
+          <p class="text-xs opacity-70">อ.นายูง จ.อุดรธานี</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Monastery Section -->
+     <section id="section-monastery" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">สำนักสงฆ์</h2>
+       <p class="opacity-70 mt-1">สถานที่ที่มีพระภิกษุอยู่จำพรรษา แต่ยังไม่ได้รับพระราชทานวิสุงคามสีมา</p>
+      </div>
+      <div class="info-box rounded-xl p-6 text-center">
+       <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+       </svg>
+       <h3 class="font-serif-thai text-xl font-semibold mb-2">กำลังรวบรวมข้อมูล</h3>
+       <p class="opacity-70">ข้อมูลสำนักสงฆ์อยู่ระหว่างการจัดเก็บเข้าระบบ</p>
+      </div>
+     </section><!-- Residence Section -->
+     <section id="section-residence" class="section-content">
+      <div class="content-header rounded-xl p-6 mb-6">
+       <h2 class="font-serif-thai text-2xl font-bold">ที่พักสงฆ์</h2>
+       <p class="opacity-70 mt-1">สถานที่พำนักของพระภิกษุสงฆ์ที่ยังไม่ได้ขึ้นทะเบียนเป็น  ัดหรือสำนักสงฆ์</p>
+      </div>
+      <div class="info-box rounded-xl p-6 text-center">
+       <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+       </svg>
+       <h3 class="font-serif-thai text-xl font-semibold mb-2">กำลังรวบรวมข้อมูล</h3>
+       <p class="opacity-70">ข้อมูลที่พักสงฆ์อยู่ระหว่างการจัดเก็บเข้าระบบ</p>
+      </div>
+     </section>
+    </div>
+   </main><!-- Footer -->
+   <footer id="footer" class="w-full py-8">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center"><!-- Lotus SVG -->
+      <svg class="w-12 h-12 mx-auto mb-4 opacity-60" viewbox="0 0 100 100" fill="currentColor"><path d="M50 20 Q60 40 50 60 Q40 40 50 20" /> <path d="M30 35 Q50 45 50 60 Q35 50 30 35" /> <path d="M70 35 Q50 45 50 60 Q65 50 70 35" /> <path d="M20 50 Q45 55 50 60 Q30 60 20 50" /> <path d="M80 50 Q55 55 50 60 Q70 60 80 50" /> <ellipse cx="50" cy="75" rx="25" ry="8" opacity="0.3" />
+      </svg>
+      <p id="footer-text" class="text-sm opacity-70 mb-2">© ๒๕๖๘ ระบบสารสนเทศคณะสงฆ์ธรรมยุต ภาค 14-15</p>
+      <p class="text-xs opacity-50">พัฒนาเพื่อการบริหารกิจการคณะสงฆ์</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_title: 'ระบบสารสนเทศคณะสงฆ์',
+      site_subtitle: 'ภาค 14-15 (ธรรมยุต)',
+      footer_text: '© ๒๕๖๘ ระบบสารสนเทศคณะสงฆ์ธรรมยุต ภาค 14-15',
+      background_color: '#F7F5FF',
+      surface_color: '#FFFFFF',
+      text_color: '#2D2D2D',
+      primary_action_color: '#7C3AED',
+      secondary_action_color: '#A78BFA'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Section navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('.section-content').forEach(section => {
+        section.classList.remove('active');
+      });
+      const targetSection = document.getElementById('section-' + sectionId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+        targetSection.classList.add('animate-fade-in');
+      }
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('active');
+    }
+
+    // Apply colors to elements
+    function applyColors() {
+      const bg = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Body background
+      document.body.style.backgroundColor = bg;
+      document.body.style.color = text;
+
+      // Header nav
+      const mainNav = document.getElementById('main-nav');
+      if (mainNav) {
+        mainNav.style.backgroundColor = surface;
+      }
+
+      // Nav links
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.style.color = text;
+      });
+
+      // Dropdown items
+      document.querySelectorAll('.dropdown').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.borderColor = bg;
+      });
+      document.querySelectorAll('.dropdown-item').forEach(el => {
+        el.style.color = text;
+        el.onmouseenter = () => el.style.backgroundColor = bg;
+        el.onmouseleave = () => el.style.backgroundColor = 'transparent';
+      });
+
+      // Mobile menu
+      document.querySelectorAll('#mobile-menu > div').forEach(el => {
+        el.style.backgroundColor = surface;
+      });
+      document.querySelectorAll('.mobile-menu-item').forEach(el => {
+        el.style.color = text;
+      });
+
+      // Hero section
+      const heroSection = document.getElementById('hero-section');
+      if (heroSection) {
+        heroSection.style.backgroundColor = primary;
+      }
+
+      // Hero buttons
+      document.querySelectorAll('.hero-btn').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = primary;
+      });
+      document.querySelectorAll('.hero-btn-outline').forEach(el => {
+        el.style.borderColor = surface;
+        el.style.color = surface;
+        el.style.backgroundColor = 'transparent';
+      });
+
+      // Stat cards
+      document.querySelectorAll('.stat-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = primary;
+      });
+
+      // Quick cards
+      document.querySelectorAll('.quick-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+      document.querySelectorAll('.quick-icon').forEach(el => {
+        el.style.backgroundColor = bg;
+        el.style.color = primary;
+      });
+
+      // Content headers
+      document.querySelectorAll('.content-header').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      // Person cards
+      document.querySelectorAll('.person-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+      document.querySelectorAll('.person-card > div:first-child').forEach(el => {
+        el.style.backgroundColor = bg;
+      });
+
+      // Province cards
+      document.querySelectorAll('.province-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      // Info boxes
+      document.querySelectorAll('.info-box').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      // Temple cards
+      document.querySelectorAll('.temple-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+      document.querySelectorAll('.temple-header').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`;
+      });
+      document.querySelectorAll('.temple-badge').forEach(el => {
+        el.style.backgroundColor = bg;
+        el.style.color = primary;
+      });
+      document.querySelectorAll('.temple-list-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      // Footer
+      const footer = document.getElementById('footer');
+      if (footer) {
+        footer.style.backgroundColor = primary;
+        footer.style.color = surface;
+      }
+    }
+
+    // Config change handler
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+
+      // Update text content
+      const siteTitle = document.getElementById('site-title');
+      if (siteTitle) siteTitle.textContent = config.site_title || defaultConfig.site_title;
+
+      const siteSubtitle = document.getElementById('site-subtitle');
+      if (siteSubtitle) siteSubtitle.textContent = config.site_subtitle || defaultConfig.site_subtitle;
+
+      const footerText = document.getElementById('footer-text');
+      if (footerText) footerText.textContent = config.footer_text || defaultConfig.footer_text;
+
+      // Apply colors
+      applyColors();
+    }
+
+    // Map to capabilities
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              cfg.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              cfg.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    // Map to edit panel values
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['site_title', cfg.site_title || defaultConfig.site_title],
+        ['site_subtitle', cfg.site_subtitle || defaultConfig.site_subtitle],
+        ['footer_text', cfg.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Initial render
+    onConfigChange(config);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bbad366350ed01c',t:'MTc2ODAzMzk2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
